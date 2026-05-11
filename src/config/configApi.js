@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_URL } from "./runtimeConfig";
 
 
 export default axios.create({
-    baseURL:'http://localhost:8080'
-})
+    baseURL: API_URL
+});

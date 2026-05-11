@@ -39,3 +39,14 @@ Dependência do FOOTER
 Instalação do menu responsivo
 ### npm install react-pro-sidebar
 
+## Variáveis de ambiente
+
+Para rodar localmente ou subir no Coolify, configure:
+
+### `API_URL`
+URL base da API usada pelo frontend em produção no container.
+Exemplo: `https://api.seudominio.com`
+
+### `REACT_APP_API_URL`
+Opcional para desenvolvimento com `npm start`.
+Exemplo: `http://localhost:8080`

@@ -3,6 +3,7 @@ import hello from '../assets/esinais.png';
 import Chart from '../assets/esinais.png';
 import './search-sinais.css';
 import ModalExcluir from '../Modal-Excluir';  
+import { buildApiUrl } from '../../config/runtimeConfig';
 
 const SearchSinais = ({ getSinais, valueInput, data, deletarSinal, perfil, bandeira}) =>{
     const [mostrarModalExcluir, setMostrarModalExcluir] = useState(false);
@@ -77,17 +78,17 @@ const SearchSinais = ({ getSinais, valueInput, data, deletarSinal, perfil, bande
                             <br />
                             <span className='font-bold text-title'>Situção: {sinais_encontrados.situacao}</span>
                             <br />
-                            <img src={"http://localhost:8080/files/bandeiras/"+bandeira+".png"} alt="hello" height={80} width={100}/>
+                            <img src={buildApiUrl("files/bandeiras/" + bandeira + ".png")} alt="hello" height={80} width={100}/>
                         </div>
                                                 
                         <div className='div-img-sinal-asso'>
-                            <img src={"http://localhost:8080/files/sinais/" + sinais_encontrados.enderecoSinal} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/sinais/" + sinais_encontrados.enderecoSinal)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Sinal</span>
  
                         </div>
                         <div className='div-img-sinal-asso'>
-                            <img src={"http://localhost:8080/files/imgAssociativa/" + sinais_encontrados.enderecoImgAssociativa} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/imgAssociativa/" + sinais_encontrados.enderecoImgAssociativa)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Imagem Associativa</span>
                        
@@ -114,13 +115,13 @@ const SearchSinais = ({ getSinais, valueInput, data, deletarSinal, perfil, bande
                         </div>
                                                 
                         <div className='div-img-sinal-asso'>
-                            <img src={"http://localhost:8080/files/sinais/" + data[0].enderecoSinal} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/sinais/" + data[0].enderecoSinal)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Sinal</span>
  
                         </div>
                         <div className='div-img-sinal-asso'>
-                            <img src={"http://localhost:8080/files/sinais/" + data[0].enderecoImgAssociativa} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/sinais/" + data[0].enderecoImgAssociativa)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Imagem Associativa</span>
                        

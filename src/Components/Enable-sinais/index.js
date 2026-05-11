@@ -1,6 +1,7 @@
 import React,{ useState } from 'react';
 import './enable-sinais.css';
 import hello from '../assets/esinais.png';
+import { buildApiUrl } from '../../config/runtimeConfig';
 
 
 
@@ -37,17 +38,17 @@ const EnableSinais = ({ data, situacaoSinal, bandeiras}) =>{
                             <br />
                             <span className='font-bold text-title'>Situção: {sinais_encontrados.situacao}</span>
                             <br />
-                            <img src={"http://localhost:8080/files/bandeiras/" +bandeiras[index]+".png"} alt="hello" height={80} width={100}/>
+                            <img src={buildApiUrl("files/bandeiras/" + bandeiras[index] + ".png")} alt="hello" height={80} width={100}/>
                         </div>
                                                 
                         <div className='div-img-sinal-asso-Enable'>
-                            <img src={"http://localhost:8080/files/sinais/" + sinais_encontrados.enderecoSinal} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/sinais/" + sinais_encontrados.enderecoSinal)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Sinal</span>
  
                         </div>
                         <div className='div-img-sinal-asso-Enable'>
-                            <img src={"http://localhost:8080/files/imgAssociativa/" + sinais_encontrados.enderecoImgAssociativa} alt="hello" height={150} width={130}/>
+                            <img src={buildApiUrl("files/imgAssociativa/" + sinais_encontrados.enderecoImgAssociativa)} alt="hello" height={150} width={130}/>
                             <br />
                             <span className='font-bold text-title'>Imagem Associativa</span>
                        

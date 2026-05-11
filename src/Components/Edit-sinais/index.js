@@ -2,6 +2,7 @@ import { useState } from 'react';
 import hello from '../assets/esinais.png';
 import './edit-sinais.css';
 import ModalExcluir from '../Modal-Excluir';
+import { buildApiUrl } from '../../config/runtimeConfig';
 
 
 
@@ -138,13 +139,13 @@ const EditSinal = ( { editarSinal, deletarSinal, nomeSinal, classificacaoGramati
                         </div>
                         <div className='alinharEimg'>
                             <p className='text-primaryyE-p'>Sinal</p>
-                            <img src={"http://localhost:8080/files/sinais/" + enderecoSinalTemp} alt="sinal" height={200} width={180}/>
+                            <img src={buildApiUrl("files/sinais/" + enderecoSinalTemp)} alt="sinal" height={200} width={180}/>
                             <br />
                             <button className='buttonCadastrarE' type="button" onClick={()=> setMostrarCampoUploadaGravar(true)}>Alterar</button>
                         </div>
                         <div className='alinharEimg'>
                             <p className='text-primaryyE-p'>Imagem Associativa</p>
-                            <img src={"http://localhost:8080/files/imgAssociativa/" + enderecoImgAssociativaTemp} alt="imagem Associativa" height={200} width={180}/>
+                            <img src={buildApiUrl("files/imgAssociativa/" + enderecoImgAssociativaTemp)} alt="imagem Associativa" height={200} width={180}/>
                             <br />
                             <label for="enderecoImgAssociativa" className='buttonAlterarLabel'>Alterar</label>
                             <input id="enderecoImgAssociativa" className='esconder' type="file" name="enderecoImgAssociativa" accept="image/png, image/jpeg, image/gif" onChange={e => setEnderecoImgAssociativa(e.target.files[0])} ></input>

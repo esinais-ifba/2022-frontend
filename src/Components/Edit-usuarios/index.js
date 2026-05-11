@@ -2,6 +2,7 @@ import { useState } from 'react';
 import hello from '../assets/esinais.png';
 import './edit-usuarios.css';
 import ModalExcluir from '../Modal-Excluir';
+import { buildApiUrl } from '../../config/runtimeConfig';
 
 const EditUsuario = ( { editarUsuario, deletarUsuario, cpf, nome, email, endereco, telefone, senha,                        
                         perfil, statusUsuario, sexo, fotoPerfilTemp, setCpf, setNome, setEmail, setEndereco, setTelefone,
@@ -83,7 +84,7 @@ const EditUsuario = ( { editarUsuario, deletarUsuario, cpf, nome, email, enderec
 
                         <div className='alinharUs'>
                             <p className='text-primaryyEd-p'>Foto de Perfil</p>
-                            <img src={"http://localhost:8080/files/fotosPerfilUsuarios/" + fotoPerfilTemp} alt="foto de perfil" height={200} width={180}/>
+                            <img src={buildApiUrl("files/fotosPerfilUsuarios/" + fotoPerfilTemp)} alt="foto de perfil" height={200} width={180}/>
                             <br />
                             <label for="fotoPerfil" className='buttonAlterarLabel'>Alterar</label>
                             <input id="fotoPerfil" className='esconder' type="file" name="fotoPerfil" accept="image/png, image/jpeg, image/gif" onChange={e => setFotoPerfil(e.target.files[0])} ></input>
