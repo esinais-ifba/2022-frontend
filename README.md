@@ -48,5 +48,6 @@ URL base da API usada pelo frontend em produção no container.
 Exemplo: `https://api.seudominio.com`
 
 ### `REACT_APP_API_URL`
-Opcional para desenvolvimento com `npm start`.
+Também pode ser usada no Coolify por compatibilidade, mas prefira `API_URL`.
+No ambiente local ela funciona com `npm start`.
 Exemplo: `http://localhost:8080`
